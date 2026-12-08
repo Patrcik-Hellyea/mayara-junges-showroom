@@ -442,3 +442,16 @@ body.aberto .cortina { visibility: hidden; transition: visibility 0s 1.9s; }
   .imprensa-faixa { width: auto; }
   .imprensa-grupo + .imprensa-grupo { display: none; }
 }
+
+/* Calendly dentro da página (rastreamento.js): no celular a janela ocupa a tela toda
+   e a barra fixa de "Agendar visita" some enquanto ela está aberta. */
+body:has(.calendly-overlay) .barra-cta,
+body:has(.calendly-overlay) .whats { display: none; }
+@media (max-width: 760px) {
+  body .calendly-overlay .calendly-popup {
+    top: 56px !important; bottom: 0 !important; left: 0 !important; right: 0 !important;
+    width: 100% !important; height: auto !important; max-height: none !important;
+    transform: none !important; min-width: 0 !important;
+  }
+  .calendly-overlay .calendly-close-overlay { background: rgba(17, 17, 16, .55); }
+}
